@@ -1,0 +1,25 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    container_name: my-list-api
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend.py:/app/backend.py
+    restart: always
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    container_name: my-list-web
+    ports:
+      - "4200:80"
+    environment:
+      - API_URL=/api
+      - APP_ENV=PRODUCTION
+    depends_on:
+      - backend
+    restart: always

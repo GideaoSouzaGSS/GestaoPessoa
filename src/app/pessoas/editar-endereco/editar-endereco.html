@@ -1,0 +1,66 @@
+<div
+  class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 animate-in fade-in duration-300">
+  <div
+    class="bg-white rounded-[2.5rem] shadow-2xl w-full max-w-md overflow-hidden transform animate-in zoom-in-95 duration-300">
+    <!-- Header -->
+    <div class="bg-primary-600 p-8 text-white relative">
+      <h3 class="text-2xl font-bold mb-1">Editar Endereço</h3>
+      <p class="text-primary-100 text-sm">Atualizando dados de: <span class="font-semibold text-white">{{ nomePessoa
+          }}</span></p>
+
+      <button (click)="fechar()" [disabled]="carregando"
+        class="absolute top-6 right-6 p-2 hover:bg-white/10 rounded-xl transition-colors disabled:opacity-50">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Body -->
+    <form (ngSubmit)="salvar()" class="p-8 space-y-6">
+      <div class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Rua / Logradouro</label>
+          <input type="text" name="rua" [(ngModel)]="enderecoEdicao.rua" [disabled]="carregando"
+            class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 outline-none transition-all disabled:opacity-50">
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Cidade</label>
+            <input type="text" name="cidade" [(ngModel)]="enderecoEdicao.cidade" [disabled]="carregando"
+              class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 outline-none transition-all disabled:opacity-50">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Estado (UF)</label>
+            <input type="text" name="estado" [(ngModel)]="enderecoEdicao.estado" [disabled]="carregando"
+              class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 outline-none transition-all disabled:opacity-50">
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Buttons -->
+      <div class="flex gap-3 pt-4">
+        <button type="button" (click)="fechar()" [disabled]="carregando"
+          class="flex-1 px-6 py-4 bg-slate-100 text-slate-500 font-bold rounded-2xl hover:bg-slate-200 transition-all disabled:opacity-50">
+          Cancelar
+        </button>
+        <button type="submit" [disabled]="carregando"
+          class="flex-1 px-6 py-4 bg-primary-600 text-white font-bold rounded-2xl shadow-lg shadow-primary-500/30 hover:bg-primary-700 transition-all disabled:bg-primary-400 flex items-center justify-center gap-2">
+          @if (carregando) {
+          <svg class="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none"
+            viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor"
+              d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
+            </path>
+          </svg>
+          Salvando...
+          } @else {
+          Salvar
+          }
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

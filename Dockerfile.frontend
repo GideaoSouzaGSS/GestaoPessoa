@@ -1,0 +1,31 @@
+# Estágio 1: Build
+FROM node:20-slim AS build
+
+WORKDIR /app
+
+COPY package*.json ./
+RUN npm install
+
+COPY . .
+RUN npm run build -- --configuration production
+
+# Gera o arquivo env.json dinâmico baseado em variáveis de ambiente
+# (Assume que o script docker/generate-env.js está ajustado para o caminho correto no container)
+RUN node docker/generate-env.js
+
+# Estágio 2: Serve
+FROM nginx:alpine
+
+# Remove configuração padrão do Nginx
+RUN rm /etc/nginx/conf.d/default.conf
+
+# Copia nossa configuração personalizada
+COPY nginx.conf /etc/nginx/conf.d/
+
+# Copia os arquivos buildados. No Angular 19+ o browser está em dist/my-list/browser
+# Se o caminho for diferente, ajuste aqui.
+COPY --from=build /app/dist/my-list/browser /usr/share/nginx/html
+
+EXPOSE 80
+
+CMD ["nginx", "-g", "daemon off;"]
